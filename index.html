@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rota Sustentável RMR</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="top"><h1>🚏 Rota Sustentável RMR</h1><span class="mu" id="quem"></span></div>
+
+  <!-- TELA DE LOGIN (só aparece quando o Supabase estiver configurado) -->
+  <section id="telaLogin" hidden>
+    <div class="card">
+      <h2>Entrar</h2>
+      <p class="mu">Entre ou crie sua conta para salvar suas viagens.</p>
+      <label>E-mail<input type="email" id="email" autocomplete="email"></label>
+      <label>Senha (mínimo 6 caracteres)<input type="password" id="senha" autocomplete="current-password"></label>
+      <div class="row"><button id="btnEntrar">Entrar</button><button class="sec" id="btnCriar">Criar conta</button></div>
+      <p class="mu" id="msgLogin"></p>
+    </div>
+  </section>
+
+  <!-- TELA DO APP -->
+  <section id="telaApp">
+    <p class="mu">Igreja da Sé (Olinda) → Igrejinha de Piedade (Jaboatão). Recalcula conforme horário e clima.</p>
+    <div class="card">
+      <div class="row">
+        <label>Saída<input type="time" id="hora"></label>
+        <label>Clima<select id="clima"><option value="0">☀️ Sem chuva</option><option value="1">🌧️ Chovendo</option></select></label>
+        <label>Perfil<select id="perfil">
+          <option value="rapido">⚡ Mais rápido</option>
+          <option value="equilibrado" selected>⚖️ Equilibrado</option>
+          <option value="sustentavel">🌱 Mais sustentável</option>
+          <option value="economico">💰 Mais econômico</option></select></label>
+      </div>
+      <div class="row"><button id="go">Calcular rota</button><button class="sec" id="agora">Usar horário atual</button></div>
+    </div>
+    <div class="card" id="res"></div>
+    <div class="card"><h2>Outras opções eficientes (Pareto)</h2><div class="scroll" id="alt"></div></div>
+    <div class="card"><h2>Minhas viagens</h2><div id="hist" class="mu">Entre na sua conta para ver o histórico.</div><p class="mu" id="aviso"></p></div>
+    <button class="sec" id="btnSair" hidden>Sair da conta</button>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
