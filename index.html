@@ -4,11 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rota Sustentável RMR</title>
+<meta name="description" content="Roteamento multicritério (tempo, custo e CO₂) para a Região Metropolitana do Recife.">
+<meta name="theme-color" content="#1d7a4d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rota RMR">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <div class="top"><h1>🚏 Rota Sustentável RMR</h1><span class="mu" id="quem"></span></div>
+  <p id="rede" class="offline" hidden>📴 Sem conexão — o cálculo de rotas continua funcionando; login e histórico precisam de internet.</p>
+
+  <!-- INSTALAÇÃO DO PWA (aparece só quando o navegador permite instalar) -->
+  <div class="card" id="instalar" hidden>
+    <h2>📲 Instalar o app</h2>
+    <p class="mu">Use como um aplicativo, direto da tela inicial e até sem internet.</p>
+    <p class="mu" id="dicaIos" hidden>No iPhone/iPad: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</p>
+    <div class="row"><button id="btnInstalar" hidden>Instalar</button><button class="sec" id="btnFecharInstalar">Agora não</button></div>
+  </div>
 
   <!-- TELA DE LOGIN (só aparece quando o Supabase estiver configurado) -->
   <section id="telaLogin" hidden>
@@ -43,9 +61,10 @@
     <button class="sec" id="btnSair" hidden>Sair da conta</button>
   </section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
 <script src="auth.js"></script>
+<script src="pwa.js"></script>
 </body>
 </html>
